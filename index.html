@@ -13,7 +13,6 @@
         }
 
         :root {
-            --azul-escuro: #1e293b;
             --azul-profundo: #1a237e;
             --azul-vibrante: #3b4bda;
             --azul-claro: #6366f1;
@@ -42,7 +41,6 @@
         header h1 {
             font-size: 2.2rem;
             margin-bottom: 8px;
-            letter-spacing: 0.5px;
         }
 
         header p {
@@ -90,12 +88,59 @@
             padding: 0 20px;
         }
 
-        /* CAIXAS LADO A LADO */
+        /* ÁREA DE CONTEÚDO DINÂMICO */
+        .conteudo {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            min-height: 280px;
+        }
+
+        .conteudo h2 {
+            color: var(--azul-profundo);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cinza-suave);
+        }
+
+        .conteudo p {
+            font-size: 1rem;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .conteudo ul {
+            margin: 15px 0 15px 25px;
+        }
+
+        .conteudo li {
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .pagina {
+            display: none;
+            animation: aparecer 0.4s ease;
+        }
+
+        .pagina.visivel {
+            display: block;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CAIXAS LADO A LADO — INÍCIO */
         .grade-caixas {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         .caixa {
@@ -104,18 +149,16 @@
             padding: 32px 24px;
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(26, 35, 126, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease;
         }
 
         .caixa:hover {
             transform: translateY(-5px);
-            box-shadow: 0 16px 40px rgba(26, 35, 126, 0.25);
         }
 
         .caixa .icone {
             font-size: 2.6rem;
             margin-bottom: 16px;
-            opacity: 0.9;
         }
 
         .caixa h3 {
@@ -129,7 +172,23 @@
             line-height: 1.5;
         }
 
-        /* CAIXA DESTAQUE — PREÇO */
+        /* SELO DE CONFIANÇA */
+        .confianca {
+            background: linear-gradient(90deg, #fef3c7, #fde68a);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--dourado);
+        }
+
+        .confianca p {
+            color: #92400e;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* CAIXA DE COMPRA */
         .caixa-compra {
             background: var(--branco);
             border: 2px solid var(--cinza-suave);
@@ -147,12 +206,6 @@
             margin-bottom: 12px;
         }
 
-        .caixa-compra .subtitulo {
-            color: #64748b;
-            font-size: 0.98rem;
-            margin-bottom: 25px;
-        }
-
         .valor-de {
             color: #94a3b8;
             text-decoration: line-through;
@@ -166,12 +219,6 @@
             margin: 8px 0;
         }
 
-        .valor-parcelas {
-            color: #64748b;
-            font-size: 0.95rem;
-            margin-bottom: 25px;
-        }
-
         .botao-comprar {
             display: inline-block;
             background: linear-gradient(90deg, var(--azul-vibrante), var(--azul-claro));
@@ -183,18 +230,18 @@
             border-radius: 50px;
             box-shadow: 0 6px 20px rgba(59, 75, 218, 0.35);
             transition: all 0.3s ease;
+            margin-top: 15px;
         }
 
         .botao-comprar:hover {
             transform: scale(1.03);
-            box-shadow: 0 10px 30px rgba(59, 75, 218, 0.45);
         }
 
         .selos {
             display: flex;
             justify-content: center;
             gap: 30px;
-            margin-top: 25px;
+            margin-top: 20px;
             flex-wrap: wrap;
         }
 
@@ -206,32 +253,7 @@
             font-size: 0.9rem;
         }
 
-        .selo span {
-            font-size: 1.2rem;
-        }
-
-        /* SELO DE CONFIANÇA */
-        .confianca {
-            background: linear-gradient(90deg, #fef3c7, #fde68a);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 50px;
-            border-left: 5px solid var(--dourado);
-        }
-
-        .confianca p {
-            color: #92400e;
-            font-size: 1rem;
-            font-weight: 500;
-        }
-
         /* FAQ */
-        .faq-secao {
-            max-width: 800px;
-            margin: 0 auto 60px;
-        }
-
         .faq-secao h2 {
             text-align: center;
             color: var(--azul-profundo);
@@ -254,7 +276,6 @@
             cursor: pointer;
             display: flex;
             justify-content: space-between;
-            align-items: center;
         }
 
         .faq-resposta {
@@ -267,34 +288,30 @@
 
         .faq-item.aberto .faq-resposta {
             padding: 0 22px 18px;
-            max-height: 300px;
+            max-height: 400px;
         }
 
         .faq-resposta p {
             color: #4b5563;
-            font-size: 0.95rem;
-            line-height: 1.6;
+            padding: 12px 0 0;
         }
 
         /* RODAPÉ */
         footer {
-            background-color: var(--azul-escuro);
+            background-color: #1e293b;
             color: #cbd5e1;
             text-align: center;
             padding: 25px;
             font-size: 0.9rem;
+            margin-top: 20px;
         }
 
-        /* RESPONSIVIDADE */
+        /* RESPONSIVO */
         @media (max-width: 900px) {
-            .grade-caixas {
-                grid-template-columns: 1fr 1fr;
-            }
+            .grade-caixas { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 580px) {
-            .grade-caixas {
-                grid-template-columns: 1fr;
-            }
+            .grade-caixas { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -305,122 +322,178 @@
     <p>Estudo prático, direto ao ponto e com resultados comprovados</p>
 
     <div class="menu">
-        <button class="menu-btn ativo">Início</button>
-        <button class="menu-btn">Conceitos Básicos</button>
-        <button class="menu-btn">Aplicações Práticas</button>
-        <button class="menu-btn">Recursos e Ferramentas</button>
-        <button class="menu-btn">Dúvidas Comuns</button>
+        <button class="menu-btn ativo" data-pagina="inicio">Início</button>
+        <button class="menu-btn" data-pagina="conceitos">Conceitos Básicos</button>
+        <button class="menu-btn" data-pagina="aplicacoes">Aplicações Práticas</button>
+        <button class="menu-btn" data-pagina="recursos">Recursos e Ferramentas</button>
+        <button class="menu-btn" data-pagina="faq">Dúvidas Comuns</button>
     </div>
 </header>
 
 <div class="container">
 
-    <!-- CAIXAS LADO A LADO -->
-    <div class="grade-caixas">
-        <div class="caixa">
-            <div class="icone">🧠</div>
-            <h3>O que é Inteligência Artificial?</h3>
-            <p>Entenda os fundamentos, a evolução e como a IA funciona de forma simples e acessível. Sem mistérios, sem linguagem técnica.</p>
+    <!-- PÁGINA INÍCIO -->
+    <div class="pagina visivel" id="inicio">
+        <div class="grade-caixas">
+            <div class="caixa">
+                <div class="icone">🧠</div>
+                <h3>O que é Inteligência Artificial?</h3>
+                <p>Entenda os fundamentos de forma simples. Sem mistérios, sem jargões complicados. Você descobre o que é, como surgiu e por que é a maior oportunidade de hoje.</p>
+            </div>
+
+            <div class="caixa">
+                <div class="icone">⚙️</div>
+                <h3>Aplicações Práticas</h3>
+                <p>Veja exatamente onde usar a IA no dia a dia. Criação de conteúdo, prestação de serviços, automação de tarefas e muito mais. Resultados rápidos e reais.</p>
+            </div>
+
+            <div class="caixa">
+                <div class="icone">{ / }</div>
+                <h3>Ferramentas e Recursos</h3>
+                <p>As melhores IAs do mercado, com guias de uso e os prompts mais poderosos. Você vai saber exatamente qual ferramenta usar em cada situação.</p>
+            </div>
         </div>
 
-        <div class="caixa">
-            <div class="icone">⚙️</div>
-            <h3>Aplicações Práticas</h3>
-            <p>Descubra como a IA impacta diferentes áreas e como aplicá-la no dia a dia. Você vai produzir mais, em menos tempo e com qualidade superior.</p>
-        </div>
-
-        <div class="caixa">
-            <div class="icone">{ / }</div>
-            <h3>Ferramentas e Recursos</h3>
-            <p>Acesso a materiais, guias e recomendações das melhores ferramentas gratuitas e pagas. Saiba exatamente qual usar em cada situação.</p>
+        <div class="confianca">
+            <p>✅ 100% Testado e Aprovado por Profissionais da Área • Conteúdo Atualizado • Garantia de Satisfação</p>
         </div>
     </div>
 
-    <!-- SELO DE CONFIANÇA -->
-    <div class="confianca">
-        <p>✅ 100% Testado e Aprovado por Profissionais da Área • Conteúdo Atualizado • Garantia de Satisfação</p>
+    <!-- PÁGINA CONCEITOS BÁSICOS -->
+    <div class="pagina" id="conceitos">
+        <div class="conteudo">
+            <h2>📚 Conceitos Básicos — O que Você Vai Aprender</h2>
+            <p>Entenda de forma clara e descomplicada tudo sobre a Inteligência Artificial, sem precisar de conhecimento técnico prévio.</p>
+            <ul>
+                <li><strong>✅ O que é IA:</strong> Definição simples, história e evolução até os dias atuais.</li>
+                <li><strong>✅ Como funciona:</strong> Os princípios por trás da tecnologia de forma acessível.</li>
+                <li><strong>✅ Tipos de IA:</strong> IA Generativa, Assistentes Virtuais e quais realmente valem a pena.</li>
+                <li><strong>✅ Engenharia de Prompts:</strong> Como dar comandos corretos para obter resultados perfeitos.</li>
+                <li><strong>✅ Técnicas Avançadas:</strong> Prompts encadeados, contexto, personalização e muito mais.</li>
+                <li><strong>✅ Mitos e Verdades:</strong> O que a IA pode e o que NÃO pode fazer por você.</li>
+            </ul>
+            <p><em>Domine os fundamentos e você estará pronto para usar a IA em qualquer área!</em></p>
+        </div>
     </div>
 
-    <!-- CAIXA DE COMPRA -->
+    <!-- PÁGINA APLICAÇÕES PRÁTICAS -->
+    <div class="pagina" id="aplicacoes">
+        <div class="conteudo">
+            <h2>🚀 Aplicações Práticas — O Que Você Vai Conquistar</h2>
+            <p>Coloque a IA para trabalhar a seu favor e veja resultados concretos em pouco tempo. É aqui que o conhecimento vira renda!</p>
+            <ul>
+                <li><strong>💰 5 Formas de Gerar Renda Extra:</strong> Métodos comprovados que você pode começar hoje mesmo.</li>
+                <li><strong>✍️ Criação de Conteúdo:</strong> Posts, artigos, roteiros e materiais em minutos.</li>
+                <li><strong>🏆 Agência de Conteúdo:</strong> Produza para dezenas de clientes usando estratégias e prompts encadeados.</li>
+                <li><strong>💬 Consultoria Empresarial:</strong> Identifique gargalos e implemente IA em empresas cobrando valores altos.</li>
+                <li><strong>🎯 Automação de Tarefas:</strong> O que levava horas, agora leva segundos.</li>
+                <li><strong>📈 Escala de Resultados:</strong> Como crescer gradualmente multiplicando seus ganhos.</li>
+            </ul>
+            <p><em>Do conhecimento prático à renda real — passo a passo, sem segredos!</em></p>
+        </div>
+    </div>
+
+    <!-- PÁGINA RECURSOS E FERRAMENTAS -->
+    <div class="pagina" id="recursos">
+        <div class="conteudo">
+            <h2>🛠️ Recursos e Ferramentas que Você Vai Dominar</h2>
+            <p>Acesso às melhores ferramentas de IA do mercado, com explicação de uso e dicas de como gerar renda com cada uma delas.</p>
+            <ul>
+                <li><strong>🤖 ChatGPT:</strong> O assistente mais completo — como usar para criar, planejar e resolver problemas.</li>
+                <li><strong>🔮 Gemini:</strong> IA multimodal do Google — análise de imagens, textos e muito mais.</li>
+                <li><strong>🎨 Geradores de Imagem:</strong> Crie artes profissionais sem saber desenhar.</li>
+                <li><strong>📝 Ferramentas de Texto:</strong> Revisão, redação, tradução e criação de conteúdo em geral.</li>
+                <li><strong>🎬 Geradores de Vídeo:</strong> Crie materiais visuais impressionantes com apenas um texto.</li>
+                <li><strong>📋 Guias de Prompts:</strong> Modelos prontos para copiar e usar em qualquer situação.</li>
+            </ul>
+            <p><em>Cada ferramenta explicada com clareza, do acesso ao resultado final!</em></p>
+        </div>
+    </div>
+
+    <!-- PÁGINA FAQ -->
+    <div class="pagina" id="faq">
+        <div class="conteudo">
+            <h2>❓ Dúvidas Comuns</h2>
+            <div class="faq-item">
+                <div class="faq-pergunta">Para quem é este curso?</div>
+                <div class="faq-resposta">
+                    <p>Para qualquer pessoa que quer dominar a Inteligência Artificial de forma prática e aplicada. Não exige conhecimento prévio — ensinamos tudo do zero, passo a passo.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta">Quanto tempo tenho acesso?</div>
+                <div class="faq-resposta">
+                    <p>Acesso VITALÍCIO. Você estuda no seu ritmo, rever as aulas quantas vezes quiser e recebe atualizações sem custo adicional.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta">Como recebo o acesso após a compra?</div>
+                <div class="faq-resposta">
+                    <p>Imediatamente! Você recebe e-mail com os dados de acesso e pode começar a estudar agora mesmo.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta">E se eu não gostar?</div>
+                <div class="faq-resposta">
+                    <p>Garantia incondicional de 7 dias. Se não gostar, devolvemos 100% do valor sem perguntas.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-pergunta">Posso aplicar o conhecimento em renda extra?</div>
+                <div class="faq-resposta">
+                    <p>Com certeza! O curso ensina formas práticas de usar IA para gerar renda, prestar serviços, criar conteúdo e muito mais.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAIXA DE COMPRA — APARECE EM TODAS AS PÁGINAS -->
     <div class="caixa-compra">
         <h2>Acesse o Material Completo</h2>
-        <p class="subtitulo">Conteúdo educacional completo para estudo e prática</p>
-        
         <p class="valor-de">De R$ 149,90</p>
         <p class="valor-por">R$ 37,90</p>
-        <p class="valor-parcelas">Acesso imediato e vitalício — sem mensalidades</p>
+        <p>Acesso imediato e vitalício — sem mensalidades</p>
 
-        <a href="https://pay.kiwify.com.br/0TAmpQt" class="botao-comprar">ACESSAR AGORA</a>
+        <a href="https://pay.kiwify.com.br/0TAmpQt" class="botao-comprar">QUERO ADQUIRIR AGORA</a>
 
         <div class="selos">
-            <div class="selo"><span>🔒</span> Pagamento Seguro</div>
-            <div class="selo"><span>⚡</span> Acesso Imediato</div>
-            <div class="selo"><span>✅</span> 7 Dias de Garantia</div>
-        </div>
-    </div>
-
-    <!-- FAQ -->
-    <div class="faq-secao">
-        <h2>Dúvidas Comuns</h2>
-
-        <div class="faq-item">
-            <div class="faq-pergunta">Para quem é este material? ↓</div>
-            <div class="faq-resposta">
-                <p>Para qualquer pessoa que quer dominar a Inteligência Artificial de forma prática e aplicada. Não exige conhecimento prévio — ensinamos tudo do zero, passo a passo.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-pergunta">Quanto tempo tenho acesso? ↓</div>
-            <div class="faq-resposta">
-                <p>Acesso VITALÍCIO. Você pode estudar no seu ritmo, rever as aulas quantas vezes quiser e receber atualizações sem custo adicional.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-pergunta">Como recebo o acesso após a compra? ↓</div>
-            <div class="faq-resposta">
-                <p>Imediatamente! Você receberá um e-mail com seus dados de acesso e pode começar a estudar agora mesmo.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-pergunta">E se eu não gostar? ↓</div>
-            <div class="faq-resposta">
-                <p>Garantia incondicional de 7 dias. Se por qualquer motivo não gostar, devolvemos 100% do seu investimento sem perguntas.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-pergunta">Posso aplicar o conhecimento em renda extra? ↓</div>
-            <div class="faq-resposta">
-                <p>Com certeza! O material ensina formas práticas de usar a IA para gerar renda, prestar serviços, criar conteúdo e muito mais.</p>
-            </div>
+            <div class="selo">🔒 Pagamento Seguro</div>
+            <div class="selo">⚡ Acesso Imediato</div>
+            <div class="selo">✅ 7 Dias de Garantia</div>
         </div>
     </div>
 
 </div>
 
 <footer>
-    <p>© 2026 IA na Prática — Conteúdo Educacional de Excelência | Todos os Direitos Reservados</p>
+    <p>© 2026 IA na Prática — Conteúdo Educacional de Excelência</p>
     <p>✅ 100% Testado e Aprovado por Profissionais da Área</p>
 </footer>
 
 <script>
-    // Faz os botões de menu funcionarem
+    // FAZ OS BOTÕES FUNCIONAREM
     const botoes = document.querySelectorAll('.menu-btn');
-    botoes.forEach(btn => {
-        btn.addEventListener('click', () => {
+    const paginas = document.querySelectorAll('.pagina');
+
+    botoes.forEach(botao => {
+        botao.addEventListener('click', () => {
+            // Tira destaque de todos os botões
             botoes.forEach(b => b.classList.remove('ativo'));
-            btn.classList.add('ativo');
+            // Coloca destaque no botão clicado
+            botao.classList.add('ativo');
+
+            // Esconde todas as páginas
+            paginas.forEach(p => p.classList.remove('visivel'));
+            // Mostra a página correspondente ao botão
+            const idPagina = botao.getAttribute('data-pagina');
+            document.getElementById(idPagina).classList.add('visivel');
         });
     });
 
-    // Faz o FAQ abrir e fechar
-    const faqItems = document.querySelectorAll('.faq-item');
+    // FAZ FAQ ABRIR E FECHAR
+    const faqItems = document.querySelectorAll('#faq .faq-item');
     faqItems.forEach(item => {
-        const pergunta = item.querySelector('.faq-pergunta');
-        pergunta.addEventListener('click', () => {
+        item.querySelector('.faq-pergunta').addEventListener('click', () => {
             item.classList.toggle('aberto');
         });
     });
