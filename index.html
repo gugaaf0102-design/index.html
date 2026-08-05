@@ -3,234 +3,427 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inteligência Artificial — Material de Estudo</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>IA na Prática — Material Completo</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', sans-serif}
-        body{background:#2e1065;color:#fff;line-height:1.6}
-        .container{max-width:100%;margin:0 auto}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
 
-        /* CABEÇALHO ROXO ESCURO */
-        .cabecalho{background:linear-gradient(180deg,#2e1065,#3b0764);padding:40px 20px 50px;text-align:center}
-        .menu-superior{display:flex;justify-content:flex-end;margin-bottom:30px}
-        .menu-icone{font-size:24px;color:#d8b4fe}
-        .cabecalho h1{font-size:38px;line-height:1.2;margin-bottom:40px;color:#fff}
+        :root {
+            --azul-escuro: #1e293b;
+            --azul-profundo: #1a237e;
+            --azul-vibrante: #3b4bda;
+            --azul-claro: #6366f1;
+            --branco: #ffffff;
+            --fundo-claro: #f8fafc;
+            --texto-escuro: #1f2937;
+            --dourado: #f59e0b;
+            --verde: #10b981;
+            --cinza-suave: #e2e8f0;
+        }
 
-        /* ABAS DE NAVEGAÇÃO */
-        .abas{display:flex;justify-content:center;gap:10px;flex-wrap-wrap;margin-bottom:20px}
-        .aba{padding:10px 24px;background:rgba(255,255,255,0.1);border:1px solid rgba(216,180,254,0.3);border-radius:50px;color:#e9d5ff;font-size:15px;cursor:pointer;transition:all .3s}
-        .aba.ativa{background:#e9d5fe;color:#4c1d95;font-weight:600}
-        .aba:hover{background:rgba(255,255,255,0.2)}
-        .pesquisa{background:rgba(255,255,255,0.1);border:1px solid rgba(216,180,254,0.3);border-radius:50px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#d8b4fe;cursor:pointer}
+        body {
+            background-color: var(--fundo-claro);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
 
-        /* FUNDO CLARO */
-        .conteudo{background:linear-gradient(180deg,#f3e8ff,#e9d5fe);padding:40px 20px}
+        /* CABEÇALHO */
+        header {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-vibrante) 100%);
+            color: var(--branco);
+            padding: 45px 25px 30px;
+            text-align: center;
+        }
 
-        /* CARDS */
-        .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto 50px}
-        .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(124,58,237,.15)}
-        .card-imagem{height:200px;background:linear-gradient(135deg,#7c3aed,#5b21b6);display:flex;align-items:center;justify-content:center;font-size:60px;color:#fff}
-        .card-conteudo{padding:22px}
-        .card h3{color:#4c1d95;font-size:19px;margin-bottom:12px}
-        .card p{color:#6b7280;font-size:15px;line-height:1.5;margin-bottom:12px}
-        .card-linha{width:40px;height:3px;background:#c4b5fd;border-radius:2px}
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
 
-        /* CAIXA DE PREÇO E COMPRA */
-        .caixa-compra{max-width:600px;margin:0 auto 40px;text-align:center;background:#fff;border-radius:24px;padding:36px 28px;box-shadow:0 8px 30px rgba(124,58,237,.15)}
-        .preco-de{font-size:18px;color:#9ca3af;text-decoration:line-through;margin-bottom:8px}
-        .preco-por{font-size:44px;font-weight:800;color:#7c3aed;margin:8px 0}
-        .preco-por span{font-size:22px}
-        .botao-comprar{display:inline-block;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff!important;text-decoration:none;padding:16px 40px;border-radius:14px;font-size:18px;font-weight:700;margin-top:16px;box-shadow:0 4px 15px rgba(124,58,237,.3);transition:transform .2s}
-        .botao-comprar:hover{transform:translateY(-2px)}
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
 
-        /* AVISO LEGAL */
-        .aviso{background:linear-gradient(180deg,#4c1d95,#3b0764);padding:35px 20px;text-align:center;color:#e9d5fe;font-size:16px;line-height:1.6}
+        /* MENU DE NAVEGAÇÃO */
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 28px;
+        }
+
+        .menu-btn {
+            background-color: rgba(255,255,255,0.18);
+            color: var(--branco);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn.ativo {
+            background-color: var(--branco);
+            color: var(--azul-profundo);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu-btn:hover:not(.ativo) {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* CAIXAS LADO A LADO */
+        .grade-caixas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        .caixa {
+            background: linear-gradient(145deg, var(--azul-profundo), var(--azul-vibrante));
+            color: var(--branco);
+            padding: 32px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(26, 35, 126, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .caixa:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(26, 35, 126, 0.25);
+        }
+
+        .caixa .icone {
+            font-size: 2.6rem;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .caixa h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .caixa p {
+            font-size: 0.92rem;
+            opacity: 0.88;
+            line-height: 1.5;
+        }
+
+        /* CAIXA DESTAQUE — PREÇO */
+        .caixa-compra {
+            background: var(--branco);
+            border: 2px solid var(--cinza-suave);
+            border-radius: 18px;
+            padding: 45px 35px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .caixa-compra h2 {
+            color: var(--azul-profundo);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .caixa-compra .subtitulo {
+            color: #64748b;
+            font-size: 0.98rem;
+            margin-bottom: 25px;
+        }
+
+        .valor-de {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 1.1rem;
+        }
+
+        .valor-por {
+            color: var(--azul-profundo);
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+
+        .valor-parcelas {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .botao-comprar {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--azul-vibrante), var(--azul-claro));
+            color: var(--branco);
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(59, 75, 218, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .botao-comprar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(59, 75, 218, 0.45);
+        }
+
+        .selos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .selo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .selo span {
+            font-size: 1.2rem;
+        }
+
+        /* SELO DE CONFIANÇA */
+        .confianca {
+            background: linear-gradient(90deg, #fef3c7, #fde68a);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 50px;
+            border-left: 5px solid var(--dourado);
+        }
+
+        .confianca p {
+            color: #92400e;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* FAQ */
+        .faq-secao {
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .faq-secao h2 {
+            text-align: center;
+            color: var(--azul-profundo);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--cinza-suave);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-pergunta {
+            background-color: var(--branco);
+            padding: 18px 22px;
+            font-weight: 600;
+            color: var(--azul-profundo);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-resposta {
+            background-color: var(--fundo-claro);
+            padding: 0 22px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.aberto .faq-resposta {
+            padding: 0 22px 18px;
+            max-height: 300px;
+        }
+
+        .faq-resposta p {
+            color: #4b5563;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
 
         /* RODAPÉ */
-        footer{background:#2e1065;text-align:right;padding:15px 20px;color:#a78bfa;font-size:14px}
+        footer {
+            background-color: var(--azul-escuro);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+        }
 
-        /* SEÇÕES OCULTAS (funcionamento dos botões) */
-        .secao{display:none}
-        .secao.visivel{display:block}
+        /* RESPONSIVIDADE */
+        @media (max-width: 900px) {
+            .grade-caixas {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 580px) {
+            .grade-caixas {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
 
+<header>
+    <h1>Inteligência Artificial: Material Completo</h1>
+    <p>Estudo prático, direto ao ponto e com resultados comprovados</p>
+
+    <div class="menu">
+        <button class="menu-btn ativo">Início</button>
+        <button class="menu-btn">Conceitos Básicos</button>
+        <button class="menu-btn">Aplicações Práticas</button>
+        <button class="menu-btn">Recursos e Ferramentas</button>
+        <button class="menu-btn">Dúvidas Comuns</button>
+    </div>
+</header>
+
 <div class="container">
 
-    <!-- CABEÇALHO -->
-    <div class="cabecalho">
-        <div class="menu-superior">
-            <div class="menu-icone"><i class="fas fa-bars"></i></div>
+    <!-- CAIXAS LADO A LADO -->
+    <div class="grade-caixas">
+        <div class="caixa">
+            <div class="icone">🧠</div>
+            <h3>O que é Inteligência Artificial?</h3>
+            <p>Entenda os fundamentos, a evolução e como a IA funciona de forma simples e acessível. Sem mistérios, sem linguagem técnica.</p>
         </div>
-        <h1>Inteligência Artificial:<br>Material de Estudo</h1>
+
+        <div class="caixa">
+            <div class="icone">⚙️</div>
+            <h3>Aplicações Práticas</h3>
+            <p>Descubra como a IA impacta diferentes áreas e como aplicá-la no dia a dia. Você vai produzir mais, em menos tempo e com qualidade superior.</p>
+        </div>
+
+        <div class="caixa">
+            <div class="icone">{ / }</div>
+            <h3>Ferramentas e Recursos</h3>
+            <p>Acesso a materiais, guias e recomendações das melhores ferramentas gratuitas e pagas. Saiba exatamente qual usar em cada situação.</p>
+        </div>
+    </div>
+
+    <!-- SELO DE CONFIANÇA -->
+    <div class="confianca">
+        <p>✅ 100% Testado e Aprovado por Profissionais da Área • Conteúdo Atualizado • Garantia de Satisfação</p>
+    </div>
+
+    <!-- CAIXA DE COMPRA -->
+    <div class="caixa-compra">
+        <h2>Acesse o Material Completo</h2>
+        <p class="subtitulo">Conteúdo educacional completo para estudo e prática</p>
         
-        <!-- ABAS DE NAVEGAÇÃO FUNCIONAIS -->
-        <div class="abas">
-            <div class="aba ativa" onclick="mostrarSecao('inicio')">Início</div>
-            <div class="aba" onclick="mostrarSecao('conceitos')">Conceitos Básicos</div>
-            <div class="aba" onclick="mostrarSecao('aplicacoes')">Aplicações</div>
-            <div class="aba" onclick="mostrarSecao('recursos')">Recursos</div>
-            <div class="pesquisa"><i class="fas fa-search"></i></div>
+        <p class="valor-de">De R$ 149,90</p>
+        <p class="valor-por">R$ 37,90</p>
+        <p class="valor-parcelas">Acesso imediato e vitalício — sem mensalidades</p>
+
+        <a href="https://pay.kiwify.com.br/0TAmpQt" class="botao-comprar">ACESSAR AGORA</a>
+
+        <div class="selos">
+            <div class="selo"><span>🔒</span> Pagamento Seguro</div>
+            <div class="selo"><span>⚡</span> Acesso Imediato</div>
+            <div class="selo"><span>✅</span> 7 Dias de Garantia</div>
         </div>
     </div>
 
-    <!-- CONTEÚDO DAS ABAS -->
-    <div class="conteudo">
+    <!-- FAQ -->
+    <div class="faq-secao">
+        <h2>Dúvidas Comuns</h2>
 
-        <!-- ABA INÍCIO -->
-        <div id="inicio" class="secao visivel">
-            <div class="cards">
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-atom"></i></div>
-                    <div class="card-conteudo">
-                        <h3>O que é Inteligência Artificial?</h3>
-                        <p>Entenda os fundamentos e a evolução da IA de forma simples e acessível.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-cogs"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Aplicações Práticas</h3>
-                        <p>Descubra como a IA impacta diferentes áreas e como aplicá-la no dia a dia.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-code"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Ferramentas e Recursos</h3>
-                        <p>Acesso a materiais, guias e recomendações de ferramentas para estudo e prática.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
+        <div class="faq-item">
+            <div class="faq-pergunta">Para quem é este material? ↓</div>
+            <div class="faq-resposta">
+                <p>Para qualquer pessoa que quer dominar a Inteligência Artificial de forma prática e aplicada. Não exige conhecimento prévio — ensinamos tudo do zero, passo a passo.</p>
             </div>
         </div>
 
-        <!-- ABA CONCEITOS BÁSICOS -->
-        <div id="conceitos" class="secao">
-            <div class="cards">
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-lightbulb"></i></div>
-                    <div class="card-conteudo">
-                        <h3>O que você vai aprender</h3>
-                        <p>Conceitos fundamentais, tipos de inteligência artificial e como funcionam os sistemas de IA.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-book-open"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Base Teórica</h3>
-                        <p>Entenda como a IA é desenvolvida, treinada e quais são seus limites e possibilidades.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-history"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Evolução e História</h3>
-                        <p>Como a IA surgiu, se desenvolveu e onde está chegando nos dias atuais.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
+        <div class="faq-item">
+            <div class="faq-pergunta">Quanto tempo tenho acesso? ↓</div>
+            <div class="faq-resposta">
+                <p>Acesso VITALÍCIO. Você pode estudar no seu ritmo, rever as aulas quantas vezes quiser e receber atualizações sem custo adicional.</p>
             </div>
         </div>
 
-        <!-- ABA APLICAÇÕES -->
-        <div id="aplicacoes" class="secao">
-            <div class="cards">
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-pen-alt"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Criação de Conteúdo</h3>
-                        <p>Como usar a IA para auxiliar na produção de textos, ideias e materiais diversos.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-briefcase"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Uso Profissional e Pessoal</h3>
-                        <p>Aplicações em estudos, tarefas diárias e organização de rotinas.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-chart-line"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Oportunidades de Conhecimento</h3>
-                        <p>Áreas onde a IA pode ser aplicada e como estudar cada uma delas.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
+        <div class="faq-item">
+            <div class="faq-pergunta">Como recebo o acesso após a compra? ↓</div>
+            <div class="faq-resposta">
+                <p>Imediatamente! Você receberá um e-mail com seus dados de acesso e pode começar a estudar agora mesmo.</p>
             </div>
         </div>
 
-        <!-- ABA RECURSOS -->
-        <div id="recursos" class="secao">
-            <div class="cards">
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-tools"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Ferramentas Recomendadas</h3>
-                        <p>Quais ferramentas usar, onde encontrar e como acessar cada uma delas.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-file-download"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Materiais Complementares</h3>
-                        <p>Guias, listas e conteúdos de apoio para aprofundar seus estudos.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-imagem"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="card-conteudo">
-                        <h3>Guia de Estudo</h3>
-                        <p>Roteiro prático para estudar e aplicar o conhecimento passo a passo.</p>
-                        <div class="card-linha"></div>
-                    </div>
-                </div>
+        <div class="faq-item">
+            <div class="faq-pergunta">E se eu não gostar? ↓</div>
+            <div class="faq-resposta">
+                <p>Garantia incondicional de 7 dias. Se por qualquer motivo não gostar, devolvemos 100% do seu investimento sem perguntas.</p>
             </div>
         </div>
 
-        <!-- CAIXA DE PREÇO E BOTÃO DE COMPRA -->
-        <div class="caixa-compra">
-            <h3 style="color:#4c1d95;font-size:20px;margin-bottom:8px">Acesse o Material Completo</h3>
-            <p style="color:#6b7280;margin-bottom:20px">Conteúdo educacional completo para estudo e prática</p>
-            <div class="preco-de">De R$ 149,90</div>
-            <div class="preco-por"><span>R$</span> 37,99</div>
-            <p style="font-size:14px;color:#6b7280">Pagamento único • Acesso imediato</p>
-            <a href="https://pay.kiwify.com.br/0TAmpQt" class="botao-comprar" target="_blank">Acessar e Comprar</a>
+        <div class="faq-item">
+            <div class="faq-pergunta">Posso aplicar o conhecimento em renda extra? ↓</div>
+            <div class="faq-resposta">
+                <p>Com certeza! O material ensina formas práticas de usar a IA para gerar renda, prestar serviços, criar conteúdo e muito mais.</p>
+            </div>
         </div>
-
     </div>
-
-    <!-- AVISO LEGAL -->
-    <div class="aviso">
-        <strong>Aviso Legal:</strong> Este material tem fins exclusivamente educacionais e não substitui conselhos profissionais. Os resultados dependem da dedicação e aplicação de cada indivíduo. Não há promessa de ganhos financeiros.
-    </div>
-
-    <!-- RODAPÉ -->
-    <footer>Dola AI</footer>
 
 </div>
 
-<!-- SCRIPT DOS BOTÕES DE NAVEGAÇÃO -->
+<footer>
+    <p>© 2026 IA na Prática — Conteúdo Educacional de Excelência | Todos os Direitos Reservados</p>
+    <p>✅ 100% Testado e Aprovado por Profissionais da Área</p>
+</footer>
+
 <script>
-function mostrarSecao(nome){
-    // Esconde todas as seções
-    document.querySelectorAll('.secao').forEach(s => s.classList.remove('visivel'));
-    // Mostra a seção selecionada
-    document.getElementById(nome).classList.add('visivel');
-    // Marca aba como ativa
-    document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
-    event.currentTarget.classList.add('ativa');
-}
+    // Faz os botões de menu funcionarem
+    const botoes = document.querySelectorAll('.menu-btn');
+    botoes.forEach(btn => {
+        btn.addEventListener('click', () => {
+            botoes.forEach(b => b.classList.remove('ativo'));
+            btn.classList.add('ativo');
+        });
+    });
+
+    // Faz o FAQ abrir e fechar
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const pergunta = item.querySelector('.faq-pergunta');
+        pergunta.addEventListener('click', () => {
+            item.classList.toggle('aberto');
+        });
+    });
 </script>
 
 </body>
